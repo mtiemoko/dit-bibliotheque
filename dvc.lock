@@ -1,0 +1,38 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python src/preprocess.py
+    deps:
+    - path: data/loans.csv
+      hash: md5
+      md5: 9648d4e2adfdd01c2deb1ec8f49f4262
+      size: 232
+    outs:
+    - path: data/loans_clean.csv
+      hash: md5
+      md5: 541d0e5db1a28b6e799b9e9d9e182776
+      size: 234
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/loans_clean.csv
+      hash: md5
+      md5: 541d0e5db1a28b6e799b9e9d9e182776
+      size: 234
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: 5194fa367cb40e9759346fbadb5ee09c
+      size: 889
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: models/model.pkl
+      hash: md5
+      md5: 5194fa367cb40e9759346fbadb5ee09c
+      size: 889
+    outs:
+    - path: metrics/metrics.json
+      hash: md5
+      md5: d90ec7a0ce0cbd9253da6b209dcfcd89
+      size: 25

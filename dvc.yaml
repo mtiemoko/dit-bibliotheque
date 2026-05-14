@@ -1,0 +1,19 @@
+stages:
+  preprocess:
+    cmd: python src/preprocess.py
+    deps:
+    - data/loans.csv
+    outs:
+    - data/loans_clean.csv
+  train:
+    cmd: python src/train.py
+    deps:
+    - data/loans_clean.csv
+    outs:
+    - models/model.pkl
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - models/model.pkl
+    outs:
+    - metrics/metrics.json
