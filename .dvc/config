@@ -1,4 +1,4 @@
 [core]
     remote = myremote
 ['remote "myremote"']
-    url = gdrive://1hyRg_0QdZjXra5zIY0a8z2e787Sty05q
+    url = ../dvc-storage
